@@ -42,6 +42,13 @@
   .corner{position:fixed;z-index:10;font:500 16px/1 var(--font);letter-spacing:.005em;color:var(--tinta)}
   .corner.bl{left:36px;bottom:30px}
   .corner.br{right:36px;bottom:30px}
+  /* signature line under the star: context, not a link */
+  .sig-tag{margin:clamp(22px,3.2vw,34px) 0 0;font:500 15px/1 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--tinta);
+    white-space:nowrap;display:flex;align-items:center;justify-content:center;padding-left:.22em;opacity:0;transition:opacity 1s ease,color .5s ease;pointer-events:none}
+  .sig-tag .bar{display:block;width:1px;height:1.15em;background:currentColor;margin:0 1.1em 0 .9em;opacity:.9}
+  .mark.done ~ .sig-tag{opacity:1}
+
+
   .ui{opacity:0;transition:opacity .9s ease}
   html.ready .ui{opacity:1}
   /* dropdown menu */
@@ -50,7 +57,7 @@
   .menu-btn:hover,.menu.open .menu-btn{background-size:100% 1px}
   .menu-btn:focus-visible{outline:1px solid var(--tinta);outline-offset:4px}
   html.normal{--tinta:var(--azul);--fondo:var(--claro)}   /* original: blue on light */
-  .wordmark svg,.mark .ink,.corner,.menu-btn,.menu-list a{transition:fill .5s ease,color .5s ease,background-size .4s cubic-bezier(.2,.7,.2,1)}
+  .wordmark svg,.mark .ink,.corner,.tagline,.menu-btn,.menu-list a{transition:fill .5s ease,color .5s ease,background-size .4s cubic-bezier(.2,.7,.2,1)}
   .mark .pen{transition:stroke .5s ease}
   ::selection{background:var(--tinta);color:var(--fondo)}
   .menu-list{position:absolute;right:0;top:calc(100% + 8px);list-style:none;text-align:right;
@@ -174,6 +181,7 @@
       <path class="ink" d="M 624.539062 479.421875 C 627.140625 479.398438 628.566406 480.355469 629.429688 481.878906 C 629.789062 482.515625 629.722656 483.84375 629.277344 484.367188 C 628.773438 484.953125 627.632812 485.042969 626.746094 485.238281 C 626.136719 485.371094 625.414062 485.140625 624.863281 485.367188 C 610.738281 491.21875 596.90625 497.699219 583.351562 504.773438 C 581.035156 505.984375 578.597656 506.972656 576.214844 508.054688 C 575.5625 508.351562 574.714844 508.851562 574.363281 507.917969 C 574.210938 507.519531 574.769531 506.550781 575.253906 506.257812 C 580.3125 503.179688 585.347656 500.0625 590.527344 497.195312 C 600.625 491.601562 610.800781 486.140625 620.976562 480.691406 C 622.273438 479.996094 623.777344 479.6875 624.539062 479.421875 "/>
     </g>
   </svg>
+  <p class="sig-tag"><span>Desarrollo</span><i class="bar" aria-hidden="true"></i> <span>estratégico</span></p>
 
   </section>
 
@@ -245,8 +253,6 @@
     </address>
   </section>
 </main>
-<p class="corner bl ui">Desarrollo</p>
-<p class="corner br ui">Estratégico</p>
 
 
 <script>
